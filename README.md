@@ -38,6 +38,31 @@ Copia una entrada en `data/obra.json` y cambia los campos. `fecha` es `AAAA-MM` 
 
 Nunca subas la foto original al repositorio.
 
+## Editar el contenido desde Notion
+
+El contenido (obras, currículum, editorial, enlaces y algunos textos) se puede editar en las tablas de la página de Notion **«Contenido del sitio · rogelioalcantara.com»**. El diseño no cambia: las tablas solo alimentan los archivos de `data/`.
+
+| Tabla de Notion | Archivo que alimenta |
+| --- | --- |
+| Obras | `data/obra.json` |
+| Editorial | `data/editorial.json` |
+| Currículum, Enlaces y Textos | `data/textos.json` (solo esas claves) |
+
+Los ids de las tablas están en `data/notion.json`.
+
+**Sincronizar:**
+
+```
+NOTION_TOKEN=secret_xxx python3 tools/notion_sync.py   # trae el contenido de Notion a data/
+python3 tools/build.py                                 # regenera las páginas
+```
+
+Con `--dry-run` solo muestra qué cambiaría. `python3 tools/test_notion_sync.py` corre las pruebas (no necesita token).
+
+**Sincronización automática:** `.github/workflows/notion-sync.yml` hace lo anterior cada 30 minutos y también a mano (pestaña Actions > Run workflow), y publica en `main` si hubo cambios. Necesita el secreto `NOTION_TOKEN` en GitHub (Settings > Secrets and variables > Actions) y que la página «Contenido del sitio» esté conectada a la integración de Notion. Sin el secreto, el flujo no hace nada.
+
+Cuando Notion es la fuente, los archivos `data/obra.json`, `data/editorial.json` y las claves de `data/textos.json` que alimenta Notion se sobrescriben en cada sincronización: no los edites a mano. Las fotos y los PDF se siguen subiendo al repositorio.
+
 ## Estructura
 
 ```

@@ -1,0 +1,64 @@
+name: Sincronizar el contenido desde Notion
+
+# Lee las tablas de la página «Contenido del sitio» en Notion, actualiza data/*.json,
+# regenera las páginas y publica en main si hubo cambios.
+# Se puede lanzar a mano: pestaña Actions > «Sincronizar el contenido desde Notion» > Run workflow.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/30 * * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: notion-sync
+  cancel-in-progress: false
+
+jobs:
+  sincronizar:
+    runs-on: ubuntu-latest
+    env:
+      NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+    steps:
+      - name: Comprobar el token
+        id: token
+        run: |
+          if [ -z "$NOTION_TOKEN" ]; then
+            echo "Falta el secreto NOTION_TOKEN: no se sincroniza nada."
+            echo "listo=no" >> "$GITHUB_OUTPUT"
+          else
+            echo "listo=si" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.token.outputs.listo == 'si'
+
+      - name: Traer el contenido de Notion
+        if: steps.token.outputs.listo == 'si'
+        run: python3 tools/notion_sync.py
+
+      - name: ¿Cambió algo?
+        id: cambios
+        if: steps.token.outputs.listo == 'si'
+        run: |
+          if git diff --quiet -- data; then
+            echo "Sin cambios en el contenido."
+            echo "hay=no" >> "$GITHUB_OUTPUT"
+          else
+            git diff --stat -- data
+            echo "hay=si" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Regenerar las páginas y el CV en PDF
+        if: steps.cambios.outputs.hay == 'si'
+        run: python3 tools/build.py
+
+      - name: Publicar en main
+        if: steps.cambios.outputs.hay == 'si'
+        run: |
+          git config user.name "notion-sync"
+          git config user.email "notion-sync@users.noreply.github.com"
+          git add -A
+          git commit -m "Sincroniza el contenido desde Notion"
+          git push
