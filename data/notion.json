@@ -1,0 +1,10 @@
+{
+  "_instrucciones": "Ids de las tablas de Notion que alimentan el sitio (página «Contenido del sitio»). No son secretos. El token de la integración NO va aquí: va en el secreto NOTION_TOKEN de GitHub.",
+  "tablas": {
+    "obras": "42e0b65cbde98109abd0d2faf39a59a2",
+    "curriculum": "42e0b65cbde98158a1eee1a454074247",
+    "editorial": "42e0b65cbde98194b3dbebf3ead8b233",
+    "enlaces": "42e0b65cbde981e2b625f70b0ef31ce4",
+    "textos": "42e0b65cbde9812db0e6df82efe1c536"
+  }
+}

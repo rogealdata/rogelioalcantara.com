@@ -1,12 +1,20 @@
 {
-  "_instrucciones": "Actividades editoriales (revistas, ediciones, curaduría). 'desde' es el año de inicio; si ya terminó, añade 'hasta'. Después de editar: python3 tools/build.py",
+  "_instrucciones": "Generado desde la tabla Editorial de Notion (python3 tools/notion_sync.py). No lo edites a mano: la próxima sincronización lo sobrescribe.",
   "proyectos": [
     {
-      "id": "paralaje",
+      "id": "revista-paralaje",
       "titulo": "Revista Paralaje",
       "desde": "2026",
-      "rol": { "en": "Co-founder and editor", "es": "Cofundador y editor", "fr": "Cofondateur et éditeur" },
-      "descripcion": { "en": "Arts magazine in Spanish", "es": "Revista artística en español", "fr": "Revue artistique en espagnol" },
+      "rol": {
+        "en": "Co-founder and editor",
+        "es": "Cofundador y editor",
+        "fr": "Cofondateur et éditeur"
+      },
+      "descripcion": {
+        "en": "Arts magazine in Spanish",
+        "es": "Revista artística en español",
+        "fr": "Revue artistique en espagnol"
+      },
       "url": "http://www.revistaparalaje.com/"
     }
   ]
