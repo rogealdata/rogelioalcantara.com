@@ -37,22 +37,14 @@
     },
     {
       "fecha": "2026-06",
-      "tipo": "articulo",
-      "titulo": "Los Ardillos en Guerrero: fragmentación criminal y violencia",
-      "idioma": "es",
-      "medio": "Revista Nexos",
-      "url": "https://seguridad.nexos.com.mx/los-ardillos-en-guerrero-fragmentacion-criminal-y-violencia"
-    },
-    {
-      "fecha": "2026-06",
-      "tipo": "ponencia",
-      "titulo": "Las culturas políticas en el siglo XXI. La complejidad del panorama iberoamericano",
-      "idioma": "es",
-      "medio": "Seminario “Un puente sobre el Atlántico”, EHESS / UPV-EHU / Universidad de Oviedo",
+      "tipo": "organizacion",
+      "titulo": "Élections et réforme électorale au Mexique avec Uuc-kib Espadas, conseiller de l’Institut national électoral (INE)",
+      "idioma": "fr",
+      "medio": "Séminaire des mexicanistes de la Maison du Mexique",
       "lugar": {
-        "en": "Fondation Casa de México, Paris",
-        "es": "Fondation Casa de México, París",
-        "fr": "Fondation Casa de México, Paris"
+        "en": "Paris",
+        "es": "París",
+        "fr": "Paris"
       }
     },
     {
@@ -69,8 +61,28 @@
     },
     {
       "fecha": "2026-06",
+      "tipo": "ponencia",
+      "titulo": "Las culturas políticas en el siglo XXI. La complejidad del panorama iberoamericano",
+      "idioma": "es",
+      "medio": "Seminario “Un puente sobre el Atlántico”, EHESS / UPV-EHU / Universidad de Oviedo",
+      "lugar": {
+        "en": "Fondation Casa de México, Paris",
+        "es": "Fondation Casa de México, París",
+        "fr": "Fondation Casa de México, Paris"
+      }
+    },
+    {
+      "fecha": "2026-06",
+      "tipo": "articulo",
+      "titulo": "Los Ardillos en Guerrero: fragmentación criminal y violencia",
+      "idioma": "es",
+      "medio": "Revista Nexos",
+      "url": "https://seguridad.nexos.com.mx/los-ardillos-en-guerrero-fragmentacion-criminal-y-violencia"
+    },
+    {
+      "fecha": "2026-05",
       "tipo": "organizacion",
-      "titulo": "Élections et réforme électorale au Mexique avec Uuc-kib Espadas, conseiller de l’Institut national électoral (INE)",
+      "titulo": "Perspectives sur l’Amérique centrale avec Gilles Bataillon (EHESS)",
       "idioma": "fr",
       "medio": "Séminaire des mexicanistes de la Maison du Mexique",
       "lugar": {
@@ -86,18 +98,6 @@
       "idioma": "es",
       "medio": "Conspiratio",
       "url": "https://www.conspiratio.mx/numero-24/el-piso-de-nuestras-certezas"
-    },
-    {
-      "fecha": "2026-05",
-      "tipo": "organizacion",
-      "titulo": "Perspectives sur l’Amérique centrale avec Gilles Bataillon (EHESS)",
-      "idioma": "fr",
-      "medio": "Séminaire des mexicanistes de la Maison du Mexique",
-      "lugar": {
-        "en": "Paris",
-        "es": "París",
-        "fr": "Paris"
-      }
     },
     {
       "fecha": "2026-03",
@@ -121,16 +121,6 @@
     },
     {
       "fecha": "2025-08",
-      "tipo": "articulo",
-      "academico": true,
-      "titulo": "La criminalisation comme politique : mexicanisation, violence et disparus",
-      "idioma": "fr",
-      "medio": "Carnets d’études politiques",
-      "url": "https://carnetudpo.hypotheses.org/3390",
-      "doi": "10.58079/14hdb"
-    },
-    {
-      "fecha": "2025-08",
       "tipo": "entrevista",
       "titulo": "Las masas ya no existen. Entrevista con Marcel Gauchet",
       "idioma": "es",
@@ -149,6 +139,16 @@
         "es": "Ciudad de México",
         "fr": "Mexico"
       }
+    },
+    {
+      "fecha": "2025-08",
+      "tipo": "articulo",
+      "academico": true,
+      "titulo": "La criminalisation comme politique : mexicanisation, violence et disparus",
+      "idioma": "fr",
+      "medio": "Carnets d’études politiques",
+      "url": "https://carnetudpo.hypotheses.org/3390",
+      "doi": "10.58079/14hdb"
     },
     {
       "fecha": "2025-07",
