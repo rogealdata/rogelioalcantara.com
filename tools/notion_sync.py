@@ -159,7 +159,11 @@ def convertir_obras(filas, avisos):
         obras.append(item)
     if not obras:
         raise ErrorDeSincronizacion("Obras: no hay ninguna fila publicada; no se toca nada para no borrar el sitio.")
-    # Más reciente primero; a igualdad, el orden de Notion.
+    # Más reciente primero. Notion no garantiza el orden de las filas, así que se desempata
+    # siempre igual (día, tipo, título): si no, cada sincronización podría reordenar el sitio.
+    obras.sort(key=lambda i: i["titulo"])
+    obras.sort(key=lambda i: i["tipo"])
+    obras.sort(key=lambda i: i.get("dia", 0), reverse=True)
     obras.sort(key=lambda i: i["fecha"], reverse=True)
     return obras
 
@@ -184,6 +188,8 @@ def convertir_editorial(filas, avisos):
         if "descripcion" not in item:
             item["descripcion"] = ""
         proyectos.append(item)
+    proyectos.sort(key=lambda p: p["titulo"])
+    proyectos.sort(key=lambda p: p["desde"], reverse=True)
     return proyectos
 
 
@@ -202,6 +208,7 @@ def convertir_curriculum(filas, avisos):
                                      texto(p, "Organización FR")))
     salida = {l: {} for l in IDIOMAS}
     for seccion, filas_s in por_seccion.items():
+        filas_s.sort(key=lambda f: f[1])  # desempate estable por cargo
         filas_s.sort(key=lambda f: f[0])
         for _, cargo, cargo_en, cargo_fr, org, org_en, org_fr in filas_s:
             salida["es"].setdefault(seccion, []).append([cargo, org])
@@ -231,6 +238,8 @@ def convertir_enlaces(filas, avisos):
                                      "url": direccion or f"TODO: falta la URL de {nombre}"}))
         else:
             avisos.append(f"Enlaces: la fila «{nombre}» no tiene un grupo válido; se omite.")
+    substacks.sort(key=lambda x: x[1]["nombre"])
+    perfiles.sort(key=lambda x: x[1]["nombre"])
     substacks.sort(key=lambda x: x[0])
     perfiles.sort(key=lambda x: x[0])
     if not substacks and not perfiles:

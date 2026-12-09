@@ -229,6 +229,18 @@ def prueba_reglas():
     obra, editorial, textos = cargar("obra.json")["obra"], cargar("editorial.json")["proyectos"], cargar("textos.json")
     base = todas_las_filas(obra, textos, editorial)
 
+    # El resultado no depende del orden en que Notion devuelva las filas.
+    import random
+    ref, _ = ns.calcular(fixture(base))
+    for semilla in (1, 2, 3):
+        barajadas = {}
+        for tabla, lista in base.items():
+            lista = list(lista)
+            random.Random(semilla).shuffle(lista)
+            barajadas[tabla] = lista
+        otro, _ = ns.calcular(fixture(barajadas))
+        assert otro == ref, f"el orden cambia con la semilla {semilla}"
+
     # Una fila sin marcar Publicar no sale.
     filas = {t: [dict(f) for f in lista] for t, lista in base.items()}
     filas["obras"][0]["Publicar"] = False
@@ -275,7 +287,7 @@ def prueba_reglas():
         nuevos, _ = ns.calcular(fixture(filas))
         item = next(i for i in json.loads(nuevos["obra.json"])["obra"] if i["titulo"] == filas["obras"][0]["Título"])
         assert (item["fecha"], item.get("dia")) == esperado, (precision, item)
-    print("ok  reglas: Publicar, protección contra tabla vacía, tipos, claves, cursivas y fechas")
+    print("ok  reglas: orden estable, Publicar, protección contra tabla vacía, tipos, claves, cursivas y fechas")
 
 
 if __name__ == "__main__":

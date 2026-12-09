@@ -31,7 +31,7 @@ jobs:
             echo "listo=si" >> "$GITHUB_OUTPUT"
           fi
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         if: steps.token.outputs.listo == 'si'
 
       - name: Traer el contenido de Notion
@@ -50,7 +50,7 @@ jobs:
             echo "hay=si" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Regenerar las páginas y el CV en PDF
+      - name: Regenerar las páginas
         if: steps.cambios.outputs.hay == 'si'
         run: python3 tools/build.py
 
