@@ -37,8 +37,16 @@
     },
     {
       "fecha": "2026-06",
+      "tipo": "articulo",
+      "titulo": "Los Ardillos en Guerrero: fragmentación criminal y violencia",
+      "idioma": "es",
+      "medio": "Revista Nexos",
+      "url": "https://seguridad.nexos.com.mx/los-ardillos-en-guerrero-fragmentacion-criminal-y-violencia"
+    },
+    {
+      "fecha": "2026-06",
       "tipo": "organizacion",
-      "titulo": "Élections et réforme électorale au Mexique avec Uuc-kib Espadas, conseiller de l’Institut national électoral (INE)",
+      "titulo": "Représentation politique des minorités et dispositifs de discrimination positive au Mexique avec Willibald Sonnleitner (El Colegio de México)",
       "idioma": "fr",
       "medio": "Séminaire des mexicanistes de la Maison du Mexique",
       "lugar": {
@@ -50,7 +58,7 @@
     {
       "fecha": "2026-06",
       "tipo": "organizacion",
-      "titulo": "Représentation politique des minorités et dispositifs de discrimination positive au Mexique avec Willibald Sonnleitner (El Colegio de México)",
+      "titulo": "Élections et réforme électorale au Mexique avec Uuc-kib Espadas, conseiller de l’Institut national électoral (INE)",
       "idioma": "fr",
       "medio": "Séminaire des mexicanistes de la Maison du Mexique",
       "lugar": {
@@ -72,12 +80,12 @@
       }
     },
     {
-      "fecha": "2026-06",
-      "tipo": "articulo",
-      "titulo": "Los Ardillos en Guerrero: fragmentación criminal y violencia",
+      "fecha": "2026-05",
+      "tipo": "entrevista",
+      "titulo": "El piso de nuestras certezas. Entrevista con Jean-Pierre Dupuy",
       "idioma": "es",
-      "medio": "Revista Nexos",
-      "url": "https://seguridad.nexos.com.mx/los-ardillos-en-guerrero-fragmentacion-criminal-y-violencia"
+      "medio": "Conspiratio",
+      "url": "https://www.conspiratio.mx/numero-24/el-piso-de-nuestras-certezas"
     },
     {
       "fecha": "2026-05",
@@ -90,14 +98,6 @@
         "es": "París",
         "fr": "Paris"
       }
-    },
-    {
-      "fecha": "2026-05",
-      "tipo": "entrevista",
-      "titulo": "El piso de nuestras certezas. Entrevista con Jean-Pierre Dupuy",
-      "idioma": "es",
-      "medio": "Conspiratio",
-      "url": "https://www.conspiratio.mx/numero-24/el-piso-de-nuestras-certezas"
     },
     {
       "fecha": "2026-03",
@@ -121,14 +121,6 @@
     },
     {
       "fecha": "2025-08",
-      "tipo": "entrevista",
-      "titulo": "Las masas ya no existen. Entrevista con Marcel Gauchet",
-      "idioma": "es",
-      "medio": "Revista Nexos",
-      "url": "https://www.nexos.com.mx/?p=85483"
-    },
-    {
-      "fecha": "2025-08",
       "dia": 6,
       "tipo": "ponencia",
       "titulo": "La violencia en el cambio de régimen",
@@ -149,6 +141,14 @@
       "medio": "Carnets d’études politiques",
       "url": "https://carnetudpo.hypotheses.org/3390",
       "doi": "10.58079/14hdb"
+    },
+    {
+      "fecha": "2025-08",
+      "tipo": "entrevista",
+      "titulo": "Las masas ya no existen. Entrevista con Marcel Gauchet",
+      "idioma": "es",
+      "medio": "Revista Nexos",
+      "url": "https://www.nexos.com.mx/?p=85483"
     },
     {
       "fecha": "2025-07",
