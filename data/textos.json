@@ -29,8 +29,7 @@
       "fecha_formato": "{mes} {anio}",
       "redes": "Profiles",
       "youtube_pronto": "YouTube (coming soon)",
-      "fecha_formato_dia": "{mes} {dia}, {anio}",
-      "menu_boton": "menu"
+      "fecha_formato_dia": "{mes} {dia}, {anio}"
     },
     "es": {
       "saltar": "Saltar al contenido",
@@ -60,8 +59,7 @@
       "fecha_formato": "{mes} de {anio}",
       "redes": "Perfiles",
       "youtube_pronto": "YouTube (próximamente)",
-      "fecha_formato_dia": "{dia} de {mes} de {anio}",
-      "menu_boton": "menú"
+      "fecha_formato_dia": "{dia} de {mes} de {anio}"
     },
     "fr": {
       "saltar": "Aller au contenu",
@@ -91,8 +89,7 @@
       "fecha_formato": "{mes} {anio}",
       "redes": "Profils",
       "youtube_pronto": "YouTube (bientôt)",
-      "fecha_formato_dia": "{dia} {mes} {anio}",
-      "menu_boton": "menu"
+      "fecha_formato_dia": "{dia} {mes} {anio}"
     }
   },
   "nav": {

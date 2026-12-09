@@ -8,7 +8,7 @@
     return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
   }
 
-  // Lámpara: alterna y recuerda la preferencia de quien visita.
+  // Interruptor de tema: alterna y recuerda la preferencia de quien visita.
   var lamp = document.querySelector("[data-lamp]");
   if(lamp){
     var sync = function(){
@@ -24,23 +24,6 @@
       root.setAttribute("data-theme", next);
       try{ localStorage.setItem(KEY, next); }catch(e){}
       sync();
-    });
-  }
-
-  // Menú en pantallas chicas: sin JavaScript el menú queda siempre visible.
-  var menuBtn = document.querySelector(".menu-btn");
-  var panel = document.getElementById("menu-principal");
-  if(menuBtn && panel){
-    menuBtn.addEventListener("click", function(){
-      var open = panel.classList.toggle("is-open");
-      menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
-    });
-    document.addEventListener("keydown", function(ev){
-      if(ev.key === "Escape" && panel.classList.contains("is-open")){
-        panel.classList.remove("is-open");
-        menuBtn.setAttribute("aria-expanded", "false");
-        menuBtn.focus();
-      }
     });
   }
 

@@ -90,14 +90,9 @@ def fecha(item, idioma):
 
 # ---------------------------------------------------------------- piezas
 
-LAMPARA = """<svg class="lamp-icon" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
-        <ellipse class="glow" cx="20" cy="14" rx="10" ry="8"/>
-        <path class="shade" d="M13 14 L27 14 L23 6 L17 6 Z"/>
-        <circle class="bulb" cx="20" cy="17" r="2.2"/>
-        <line class="arm" x1="8" y1="34" x2="8" y2="22"/>
-        <line class="arm" x1="8" y1="22" x2="20" y2="14"/>
-        <line class="base" x1="3" y1="34" x2="13" y2="34"/>
-      </svg>"""
+ICONO_TEMA = ('<svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+              '<circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5"/>'
+              '<path d="M12 3.75a8.25 8.25 0 0 0 0 16.5z" fill="currentColor"/></svg>')
 
 _SVG = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">{}</svg>'
 ICONOS = {
@@ -174,7 +169,7 @@ def cabecera(idioma, clave, rel):
         actual = ' aria-current="page"' if k == clave else ""
         return f'<a href="{ARCHIVO[k]}"{actual}>{e(nav[k])}</a>'
 
-    grupos = "\n      ".join(
+    grupos = "\n    ".join(
         '<span class="group">' + "".join(enlace(k) for k in grupo) + "</span>" for grupo in GRUPOS_MENU
     )
     destino = f"{ARCHIVO['acerca']}#contacto" if clave == "inicio" else "#contacto"
@@ -188,18 +183,15 @@ def cabecera(idioma, clave, rel):
 <a class="skip" href="#contenido">{e(c['saltar'])}</a>
 <header class="site">
   <a class="brand" href="index.html">Rogelio Alcántara</a>
-  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-principal"><span>{e(c['menu_boton'])}</span></button>
-  <div class="header-panel" id="menu-principal">
-    <nav class="site-nav" aria-label="{e(c['menu'])}">
-      {grupos}
-    </nav>
-    <nav class="lang-switch" aria-label="{e(c['idiomas'])}">
-      {'<span class="sep" aria-hidden="true">·</span>'.join(idiomas)}
-    </nav>
-    {contacto}
-  </div>
+  <nav class="site-nav" aria-label="{e(c['menu'])}">
+    {grupos}
+  </nav>
+  <nav class="lang-switch" aria-label="{e(c['idiomas'])}">
+    {'<span class="sep" aria-hidden="true">·</span>'.join(idiomas)}
+  </nav>
+  {contacto}
   <button class="lamp-btn" type="button" data-lamp aria-label="{e(c['lampara'])}">
-    {LAMPARA}
+    {ICONO_TEMA}
   </button>
 </header>
 """
