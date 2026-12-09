@@ -27,6 +27,23 @@
     });
   }
 
+  // Menú en pantallas chicas: sin JavaScript el menú queda siempre visible.
+  var menuBtn = document.querySelector(".menu-btn");
+  var panel = document.getElementById("menu-principal");
+  if(menuBtn && panel){
+    menuBtn.addEventListener("click", function(){
+      var open = panel.classList.toggle("is-open");
+      menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    document.addEventListener("keydown", function(ev){
+      if(ev.key === "Escape" && panel.classList.contains("is-open")){
+        panel.classList.remove("is-open");
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.focus();
+      }
+    });
+  }
+
   // Correo: la dirección está invertida en data-e y sólo se arma aquí.
   var links = document.querySelectorAll("a[data-e]");
   for(var i = 0; i < links.length; i++){

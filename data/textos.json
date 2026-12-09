@@ -29,7 +29,8 @@
       "fecha_formato": "{mes} {anio}",
       "redes": "Profiles",
       "youtube_pronto": "YouTube (coming soon)",
-      "fecha_formato_dia": "{mes} {dia}, {anio}"
+      "fecha_formato_dia": "{mes} {dia}, {anio}",
+      "menu_boton": "menu"
     },
     "es": {
       "saltar": "Saltar al contenido",
@@ -59,7 +60,8 @@
       "fecha_formato": "{mes} de {anio}",
       "redes": "Perfiles",
       "youtube_pronto": "YouTube (próximamente)",
-      "fecha_formato_dia": "{dia} de {mes} de {anio}"
+      "fecha_formato_dia": "{dia} de {mes} de {anio}",
+      "menu_boton": "menú"
     },
     "fr": {
       "saltar": "Aller au contenu",
@@ -89,7 +91,8 @@
       "fecha_formato": "{mes} {anio}",
       "redes": "Profils",
       "youtube_pronto": "YouTube (bientôt)",
-      "fecha_formato_dia": "{dia} {mes} {anio}"
+      "fecha_formato_dia": "{dia} {mes} {anio}",
+      "menu_boton": "menu"
     }
   },
   "nav": {
@@ -339,7 +342,8 @@
       "editorial": "Editorial activities",
       "participaciones": "Academic participation",
       "congresos": "Conferences and congresses",
-      "organizacion": "Academic organizing"
+      "organizacion": "Academic organizing",
+      "indice": "on this page"
     },
     "es": {
       "titulo": "Currículum",
@@ -378,7 +382,8 @@
       "editorial": "Actividades editoriales",
       "participaciones": "Participaciones académicas",
       "congresos": "Congresos y coloquios",
-      "organizacion": "Organización académica"
+      "organizacion": "Organización académica",
+      "indice": "en esta página"
     },
     "fr": {
       "titulo": "Curriculum",
@@ -417,7 +422,8 @@
       "editorial": "Activités éditoriales",
       "participaciones": "Participations académiques",
       "congresos": "Colloques et congrès",
-      "organizacion": "Organisation académique"
+      "organizacion": "Organisation académique",
+      "indice": "sur cette page"
     }
   },
   "enlaces": {

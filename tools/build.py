@@ -3,6 +3,8 @@
 
 Uso:  python3 tools/build.py
 
+El CV descargable es un PDF fijo (assets/cv/CV_Rogelio_Alcantara.pdf): no se genera aquí.
+
 Sin dependencias (sólo la biblioteca estándar de Python 3.8+). El HTML generado
 se versiona tal cual, así que el sitio se sirve sin build: este script sólo hace
 falta cuando cambias algo en data/.
@@ -11,9 +13,6 @@ import hashlib
 import html
 import json
 import os
-import shutil
-import subprocess
-from urllib.parse import unquote
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 URL_BASE = "https://rogelioalcantara.com/"
@@ -120,8 +119,12 @@ ICONOS = {
 }
 
 # Fija el tema antes de pintar, para que no parpadee.
-TEMA_INLINE = ('<script>try{var t=localStorage.getItem("ra_theme");'
+TEMA_INLINE = ('<script>document.documentElement.classList.add("js");'
+               'try{var t=localStorage.getItem("ra_theme");'
                'if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>')
+
+# PDF del currículum: el mismo en los tres idiomas.
+RUTA_CV = "assets/cv/CV_Rogelio_Alcantara.pdf"
 
 
 def head(idioma, clave, titulo, descripcion, rel, tipo_og="website"):
@@ -139,8 +142,8 @@ def head(idioma, clave, titulo, descripcion, rel, tipo_og="website"):
 <title>{e(titulo)}</title>
 <meta name="description" content="{e(descripcion)}">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f4f0e6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#15130f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FBFAF7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#13100C" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="{url_pagina(idioma, clave)}">
 {alternos}
 <link rel="alternate" hreflang="x-default" href="{url_pagina('en', clave)}">
@@ -158,6 +161,7 @@ def head(idioma, clave, titulo, descripcion, rel, tipo_og="website"):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{rel}assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="{rel}assets/fonts/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{rel}assets/fonts/hanken-grotesk-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{rel}assets/style.css?v={VERSION_CSS}">
 {TEMA_INLINE}
 </head>"""
@@ -170,7 +174,7 @@ def cabecera(idioma, clave, rel):
         actual = ' aria-current="page"' if k == clave else ""
         return f'<a href="{ARCHIVO[k]}"{actual}>{e(nav[k])}</a>'
 
-    grupos = "\n    ".join(
+    grupos = "\n      ".join(
         '<span class="group">' + "".join(enlace(k) for k in grupo) + "</span>" for grupo in GRUPOS_MENU
     )
     destino = f"{ARCHIVO['acerca']}#contacto" if clave == "inicio" else "#contacto"
@@ -180,24 +184,23 @@ def cabecera(idioma, clave, rel):
         destino = rel_entre(idioma, l) + ARCHIVO[clave]
         actual = ' aria-current="true"' if l == idioma else ""
         idiomas.append(f'<a href="{destino}" hreflang="{l}" lang="{l}"{actual} title="{NOMBRE_IDIOMA[l]}">{l.upper()}</a>')
-    return f"""<body>
+    return f"""<body class="p-{clave}">
 <a class="skip" href="#contenido">{e(c['saltar'])}</a>
 <header class="site">
-  <div class="site-top">
-    <a class="brand" href="index.html">Rogelio Alcántara</a>
-    <div class="header-controls">
-      <nav class="lang-switch" aria-label="{e(c['idiomas'])}">
-        {'<span class="sep" aria-hidden="true">·</span>'.join(idiomas)}
-      </nav>
-      <button class="lamp-btn" type="button" data-lamp aria-label="{e(c['lampara'])}">
-      {LAMPARA}
-      </button>
-    </div>
-  </div>
-  <nav class="site-nav" aria-label="{e(c['menu'])}">
-    {grupos}
+  <a class="brand" href="index.html">Rogelio Alcántara</a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-principal"><span>{e(c['menu_boton'])}</span></button>
+  <div class="header-panel" id="menu-principal">
+    <nav class="site-nav" aria-label="{e(c['menu'])}">
+      {grupos}
+    </nav>
+    <nav class="lang-switch" aria-label="{e(c['idiomas'])}">
+      {'<span class="sep" aria-hidden="true">·</span>'.join(idiomas)}
+    </nav>
     {contacto}
-  </nav>
+  </div>
+  <button class="lamp-btn" type="button" data-lamp aria-label="{e(c['lampara'])}">
+    {LAMPARA}
+  </button>
 </header>
 """
 
@@ -237,23 +240,25 @@ def pie(idioma, rel, completo=True):
     c = T["comun"][idioma]
     cara = rel + "assets/img/cara"
     return f"""<footer class="site" id="contacto">
-  <div class="card">
-    <picture>
-      <source type="image/avif" srcset="{cara}-160.avif 1x, {cara}-320.avif 2x">
-      <source type="image/webp" srcset="{cara}-160.webp 1x, {cara}-320.webp 2x">
-      <img class="avatar" src="{cara}-320.jpg" width="80" height="80" alt="" loading="lazy" decoding="async">
-    </picture>
-    <div class="card-text">
-      <p class="card-name">Rogelio Alcántara</p>
-      <p class="card-note">{e(c['contacto_texto'])}</p>
-      <p class="card-mail"><a data-e="{T["enlaces"]["correo_invertido"]}" href="#contacto"><span data-e-texto="{T["enlaces"]["correo_invertido"]}"></span></a></p>
-      <noscript><p class="small">{e(c['correo_sin_js'])}</p></noscript>
+  <div class="footer-inner">
+    <div class="card">
+      <picture>
+        <source type="image/avif" srcset="{cara}-320.avif">
+        <source type="image/webp" srcset="{cara}-320.webp">
+        <img class="avatar" src="{cara}-320.jpg" width="176" height="176" alt="" loading="lazy" decoding="async">
+      </picture>
+      <div class="card-text">
+        <p class="card-name">Rogelio Alcántara</p>
+        <p class="card-note">{e(c['contacto_texto'])}</p>
+        <p class="card-mail"><a data-e="{T["enlaces"]["correo_invertido"]}" href="#contacto"><span data-e-texto="{T["enlaces"]["correo_invertido"]}"></span></a></p>
+        <noscript><p class="small">{e(c['correo_sin_js'])}</p></noscript>
+        {correo(idioma, "btn")}
+      </div>
     </div>
-    {correo(idioma, "btn")}
+    <ul class="social" aria-label="{e(c['redes'])}">
+      {iconos_perfiles(idioma)}
+    </ul>
   </div>
-  <ul class="social" aria-label="{e(c['redes'])}">
-    {iconos_perfiles(idioma)}
-  </ul>
 </footer>
 <script src="{rel}assets/script.js" defer></script>
 </body>
@@ -318,9 +323,14 @@ def pagina_escritos(idioma):
     s = T["escritos"][idioma]
     tipos = T["tipos"][idioma]
     presentes = [t for t in tipos if any(i["tipo"] == t for i in OBRA)]
-    botones = [f'<button type="button" data-filtro="{t}" aria-pressed="false">{e(tipos[t][1])}</button>'
-               for t in presentes]
-    botones.append(f'<button type="button" class="all" data-filtro="todo" aria-pressed="true">{e(s["todo"])}</button>')
+
+    def boton(clave, etiqueta, n, clase="", pulsado="false"):
+        return (f'<button type="button"{clase} data-filtro="{clave}" aria-pressed="{pulsado}">'
+                f'<span class="dot" aria-hidden="true"></span><span class="label">{e(etiqueta)}</span>'
+                f'<span class="count">{n}</span></button>')
+
+    botones = [boton(t, tipos[t][1], sum(1 for i in OBRA if i["tipo"] == t)) for t in presentes]
+    botones.append(boton("todo", s["todo"], len(OBRA), ' class="all"', "true"))
     grupos, actual = [], None
     for item in obra_ordenada():
         anio = item["fecha"][:4]
@@ -332,15 +342,17 @@ def pagina_escritos(idioma):
             actual = anio
         grupos.append(item_obra(item, idioma))
     grupos.append("</ol>\n</section>")
-    cuerpo = f"""<div class="page-head">
+    cuerpo = f"""<div class="archive-layout">
+<aside class="archive-aside">
   <h1>{e(T['nav'][idioma]['escritos'])}</h1>
   <p class="lede">{e(s['intro'])}</p>
-</div>
-<div class="filters" role="group" aria-label="{e(s['filtro'])}" hidden>
-  {chr(10).join('  ' + b for b in botones).strip()}
-</div>
+  <div class="filters" role="group" aria-label="{e(s['filtro'])}" hidden>
+    {chr(10).join('    ' + b for b in botones).strip()}
+  </div>
+</aside>
 <div class="archive" data-archivo>
 {chr(10).join(grupos)}
+</div>
 </div>"""
     return pagina(idioma, "escritos", titulo_pagina(idioma, "escritos"), s["descripcion"], cuerpo)
 
@@ -366,9 +378,9 @@ def retrato(ruta, alt, sizes, prioridad=True):
     </picture>"""
 
 
-SUBSTACK_LOGO = ('<svg class="logo" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
-                 '<path fill="currentColor" d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 '
-                 '22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg>')
+FLECHA = ('<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" '
+          'stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'
+          '<path d="M7 17 17 7M8 7h9v9"/></svg>')
 
 
 def tarjetas_substack(idioma):
@@ -377,26 +389,24 @@ def tarjetas_substack(idioma):
         if pendiente(n["url"]):
             items.append(f"<!-- {e(n['url'])} ({e(n['nombre'])}) -->")
             continue
-        items.append(f'<li><a href="{e(n["url"])}" rel="noopener">{SUBSTACK_LOGO}'
+        items.append(f'<li><a href="{e(n["url"])}" rel="noopener">'
                      f'<span class="tag">Substack</span>'
-                     f'<span class="title">{e(n["nombre"])}</span></a></li>')
-    return "\n      ".join(items)
+                     f'<span class="title">{e(n["nombre"])}{FLECHA}</span></a></li>')
+    return "\n    ".join(items)
 
 
 def pagina_inicio(idioma):
     s = T["inicio"][idioma]
     rel = "../" if CARPETA[idioma] else ""
     cuerpo = f"""<section class="sheet" aria-labelledby="nombre">
+  <h1 id="nombre" class="sr-only">Rogelio Alcántara</h1>
+  <p class="say">{e(s['frase'])}</p>
+  <ul class="subs" aria-label="{e(s['newsletters'])}">
+    {tarjetas_substack(idioma)}
+  </ul>
   <figure class="frame">
-    {retrato(rel + "assets/img/inicio", s['foto_alt'], "(max-width: 760px) 60vw, 340px")}
+    {retrato(rel + "assets/img/inicio", s['foto_alt'], "(max-width: 900px) 92vw, 520px")}
   </figure>
-  <div class="sheet-text">
-    <h1 id="nombre" class="sr-only">Rogelio Alcántara</h1>
-    <p class="say">{e(s['frase'])}</p>
-    <ul class="subs" aria-label="{e(s['newsletters'])}">
-      {tarjetas_substack(idioma)}
-    </ul>
-  </div>
 </section>"""
     return pagina(idioma, "inicio", s["titulo_meta"], s["descripcion"], cuerpo, con_pie=False)
 
@@ -486,37 +496,46 @@ def pagina_terreno(idioma):
     return pagina(idioma, "terreno", titulo_pagina(idioma, "terreno"), s["descripcion"], cuerpo)
 
 
-def nombre_pdf(idioma):
-    return f"assets/cv/rogelio-alcantara-cv-{idioma}.pdf"
+def nombre_pdf(idioma=None):
+    return RUTA_CV
 
 
-def secciones_cv(idioma, absoluto=False):
-    """Secciones del CV, construidas desde data/: se actualizan solas.
+def secciones_cv(idioma):
+    """Secciones del currículum, construidas desde data/: se actualizan solas.
 
-    Devuelve [(clave, título, [(subtítulo o None, [filas html])])].
+    Devuelve [(clave, título, [(subtítulo o None, [(año o None, cuerpo html)])])].
     """
     cv = T["cv"][idioma]
+    rel = "../" if CARPETA[idioma] else ""
+
+    def cuerpo(titulo, meta="", extra=""):
+        m = f'<span class="cv-meta">{meta}</span>' if meta else ""
+        return f'<span class="cv-body"><span class="cv-title">{titulo}</span>{m}{extra}</span>'
 
     def lineas(clave):
-        return [f'<span class="role">{e(rol)}</span> <span class="org">{e(org)}</span>'
-                for rol, org in cv["lineas"][clave]]
+        return [(None, cuerpo(e(rol), e(org))) for rol, org in cv["lineas"][clave]]
 
     def obras(cumple):
         filas = []
         for i in obra_ordenada():
             if not cumple(i):
                 continue
-            titulo = e(i["titulo"])
-            destino = enlace_obra(i, idioma, absoluto)
+            titulo = f'<cite lang="{i["idioma"]}">{e(i["titulo"])}</cite>'
+            destino = enlace_obra(i, idioma)
             if destino:
                 titulo = f'<a href="{e(destino)}" rel="noopener">{titulo}</a>'
             partes = [e(loc(i.get("medio"), idioma)), e(loc(i.get("lugar"), idioma))]
             if i.get("direccion"):
                 partes.append(e(T["escritos"][idioma]["dirigida"].format(x=i["direccion"])))
-            meta = ", ".join(x for x in partes if x)
+            if i.get("doi"):
+                d = e(i["doi"])
+                partes.append(f'<a href="https://doi.org/{d}" rel="noopener">{T["escritos"][idioma]["doi"]} {d}</a>')
+            extra = ""
+            if i.get("pdf"):
+                extra = (f'<span class="cv-meta"><a href="{rel}{e(i["pdf"])}" type="application/pdf">'
+                         f'{e(T["escritos"][idioma]["pdf"])}</a></span>')
             anio = e(i.get("fecha_texto") or i["fecha"][:4])
-            filas.append(f'<span class="cv-year">{anio}</span> '
-                         f'<span><cite lang="{i["idioma"]}">{titulo}</cite>. {meta}.</span>')
+            filas.append((anio, cuerpo(titulo, " · ".join(x for x in partes if x), extra)))
         return filas
 
     def tipo(*tipos):
@@ -533,8 +552,10 @@ def secciones_cv(idioma, absoluto=False):
         titulo = e(p["titulo"])
         if not pendiente(p.get("url")):
             titulo = f'<a href="{e(p["url"])}" rel="noopener">{titulo}</a>'
-        editorial.append(f'<span class="cv-year">{e(periodo)}</span> '
-                         f'<span><cite>{titulo}</cite>. {e(loc(p["rol"], idioma))}. {e(loc(p["descripcion"], idioma))}.</span>')
+        editorial.append((e(periodo), cuerpo(titulo, f'{e(loc(p["rol"], idioma))} · {e(loc(p["descripcion"], idioma))}')))
+
+    areas = [(None, cuerpo(e(x.strip(" ."))))
+             for x in cv["areas_texto"].split("·")]
 
     secciones = [
         ("formacion", cv["formacion"], [(None, lineas("formacion"))]),
@@ -544,7 +565,7 @@ def secciones_cv(idioma, absoluto=False):
         ("editorial", cv["editorial"], [(None, editorial)]),
         ("participaciones", cv["participaciones"],
          [(cv["congresos"], obras(tipo("ponencia"))), (cv["organizacion"], obras(tipo("organizacion")))]),
-        ("areas", cv["areas"], [(None, [e(x.strip(" .")) for x in cv["areas_texto"].split("·")])]),
+        ("areas", cv["areas"], [(None, areas)]),
     ]
     return [(k, t_, [(sub, f) for sub, f in grupos if f]) for k, t_, grupos in secciones
             if any(f for _, f in grupos)]
@@ -554,110 +575,41 @@ def pagina_acerca(idioma):
     s = T["acerca"][idioma]
     cv = T["cv"][idioma]
     rel = "../" if CARPETA[idioma] else ""
-    bloques = []
+    secciones, indice = [], []
     for clave, titulo, grupos in secciones_cv(idioma):
         total = sum(len(f) for _, f in grupos)
         listas = []
         for sub, filas in grupos:
-            lis = "\n".join(f"    <li>{f}</li>" for f in filas)
+            lis = []
+            for anio, cuerpo_fila in filas:
+                if anio is None:
+                    lis.append(f'    <li class="no-year">{cuerpo_fila}</li>')
+                else:
+                    lis.append(f'    <li><span class="cv-year">{anio}</span>{cuerpo_fila}</li>')
             cabeza = f'  <h3 class="cv-sub">{e(sub)}</h3>\n' if sub else ""
-            listas.append(f'{cabeza}  <ul class="cv-lines">\n{lis}\n  </ul>')
-        bloques.append(f"""<details class="cv-block" id="cv-{clave}" open>
-  <summary><h2>{e(titulo)}</h2><span class="count">{total}</span></summary>
+            listas.append(f'{cabeza}  <ul class="cv-lines">\n{chr(10).join(lis)}\n  </ul>')
+        secciones.append(f"""<section class="cv-section" id="cv-{clave}" aria-labelledby="h-{clave}">
+  <div class="cv-section-head"><h2 id="h-{clave}">{e(titulo)}</h2><span class="count">{total}</span></div>
 {chr(10).join(listas)}
-</details>""")
+</section>""")
+        indice.append(f'<a href="#cv-{clave}"><span>{e(titulo)}</span><span class="count">{total}</span></a>')
     cuerpo = f"""<h1 class="sr-only">{e(T['nav'][idioma]['acerca'])}</h1>
-<div class="about">
+<div class="cv-layout" id="cv">
+<aside class="cv-rail">
   <figure class="frame">
-    {retrato(rel + "assets/img/rogelio-alcantara", s['foto_alt'], "(max-width: 760px) 92vw, 340px")}
+    {retrato(rel + "assets/img/rogelio-alcantara", s['foto_alt'], "(max-width: 900px) 300px, 320px")}
   </figure>
-  <div class="about-text">
-    <p class="statement">{e(s['frase'])}</p>
-    <p class="about-actions"><a class="btn" href="{rel}{nombre_pdf(idioma)}" download>{e(cv['descargar'])}</a></p>
-  </div>
+  <a class="btn btn-solid" href="{rel}{nombre_pdf()}" download>{e(cv['descargar'])}</a>
+  <nav class="cv-index" aria-label="{e(cv['indice'])}">
+    <p class="rail-label">{e(cv['indice'])}</p>
+    {chr(10).join('    ' + a for a in indice).strip()}
+  </nav>
+</aside>
+<div class="cv-main">
+{chr(10).join(secciones)}
 </div>
-
-<section class="cv" id="cv" aria-label="{e(cv['nombre_cv'])}">
-{chr(10).join(bloques)}
-</section>"""
+</div>"""
     return pagina(idioma, "acerca", titulo_pagina(idioma, "acerca"), s["descripcion"], cuerpo, "profile")
-
-
-def pagina_cv_imprimible(idioma):
-    """Versión para PDF: una sola columna, sin menú. La imprime Chrome."""
-    s = T["acerca"][idioma]
-    cv = T["cv"][idioma]
-    bloques = []
-    for _, titulo, grupos in secciones_cv(idioma, absoluto=True):
-        listas = []
-        for sub, filas in grupos:
-            lis = "\n".join(f"<li>{f}</li>" for f in filas)
-            cabeza = f"<h3>{e(sub)}</h3>" if sub else ""
-            listas.append(f"{cabeza}<ul>\n{lis}\n</ul>")
-        bloques.append(f"<section><h2>{e(titulo)}</h2>\n{chr(10).join(listas)}\n</section>")
-    perfiles = " · ".join(e(unquote(p["url"]).replace("https://", "").replace("www.", "").rstrip("/"))
-                          for p in T["enlaces"]["perfiles"] if not pendiente(p["url"]))
-    return f"""<!doctype html>
-<html lang="{idioma}">
-<head>
-<meta charset="utf-8">
-<meta name="robots" content="noindex">
-<title>Rogelio Alcántara — {e(cv['nombre_cv'])}</title>
-<style>
-@font-face{{font-family:'EB Garamond';font-weight:400;src:url('../fonts/eb-garamond-latin-400-normal.woff2') format('woff2')}}
-@font-face{{font-family:'EB Garamond';font-weight:400;font-style:italic;src:url('../fonts/eb-garamond-latin-400-italic.woff2') format('woff2')}}
-@font-face{{font-family:'EB Garamond';font-weight:500;src:url('../fonts/eb-garamond-latin-500-normal.woff2') format('woff2')}}
-@page{{size:A4;margin:18mm 20mm}}
-body{{font-family:'EB Garamond',Georgia,serif;color:#241f18;font-size:10.5pt;line-height:1.45;margin:0}}
-h1{{font-weight:400;font-size:24pt;margin:0}}
-.sub{{font-style:italic;color:#5c5346;font-size:13pt;margin:2pt 0 8pt}}
-.contact{{color:#5c5346;font-size:9.5pt;border-bottom:.5pt solid #b9b0a0;padding-bottom:10pt;margin:0 0 4pt}}
-h2{{font-weight:400;font-style:italic;text-transform:lowercase;color:#6b2129;font-size:12pt;margin:14pt 0 4pt}}
-h3{{font-weight:400;font-size:10pt;color:#5c5346;margin:8pt 0 2pt}}
-ul{{list-style:none;margin:0;padding:0}}
-li{{display:flex;gap:10pt;padding:2pt 0;break-inside:avoid}}
-.cv-year{{flex:0 0 46pt;color:#5c5346}}
-.role{{font-weight:500}} .org{{font-style:italic;color:#5c5346}}
-a{{color:inherit;text-decoration:none}}
-cite{{font-style:italic}}
-</style>
-</head>
-<body>
-<h1>Rogelio Alcántara</h1>
-<p class="sub">{e(T['inicio'][idioma]['frase'])}</p>
-<p class="contact"><span data-e-texto="{T["enlaces"]["correo_invertido"]}"></span> · rogelioalcantara.com · {perfiles}</p>
-{chr(10).join(bloques)}
-<script>document.querySelectorAll("[data-e-texto]").forEach(function(n){{n.textContent=n.getAttribute("data-e-texto").split("").reverse().join("")}});</script>
-</body>
-</html>
-"""
-
-
-def buscar_chrome():
-    candidatos = [
-        os.environ.get("CHROME"),
-        "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
-        "/Applications/Chromium.app/Contents/MacOS/Chromium",
-        shutil.which("google-chrome"), shutil.which("chromium"),
-        shutil.which("chromium-browser"), shutil.which("chrome"),
-    ]
-    return next((c for c in candidatos if c and os.path.exists(c)), None)
-
-
-def generar_pdfs():
-    chrome = buscar_chrome()
-    if not chrome:
-        print("Aviso: no encontré Chrome; los PDF del CV no se actualizaron (usa CHROME=/ruta/al/navegador).")
-        return
-    for idioma in IDIOMAS:
-        html_cv = os.path.join(RAIZ, "assets", "cv", f"{idioma}.html")
-        destino = os.path.join(RAIZ, nombre_pdf(idioma))
-        orden = [chrome, "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
-                 "--virtual-time-budget=3000", f"--print-to-pdf={destino}", "file://" + html_cv]
-        if hasattr(os, "geteuid") and os.geteuid() == 0:
-            orden.insert(1, "--no-sandbox")
-        subprocess.run(orden, check=True, capture_output=True)
-    print("PDF del CV actualizados en assets/cv/")
 
 
 def redireccion(destino):
@@ -696,13 +648,11 @@ def main():
         hechas.append(escribir(base + ARCHIVO["editorial"], pagina_editorial(idioma)))
         hechas.append(escribir(base + ARCHIVO["terreno"], pagina_terreno(idioma)))
         hechas.append(escribir(base + ARCHIVO["acerca"], pagina_acerca(idioma)))
-        escribir(f"assets/cv/{idioma}.html", pagina_cv_imprimible(idioma))
         for viejo, nuevo in REDIRECCIONES.items():
             subir = "../" * viejo.count("/")
             hechas.append(escribir(base + viejo, redireccion(subir + nuevo)))
     escribir("sitemap.xml", sitemap())
     print(f"{len(hechas)} páginas generadas + sitemap.xml")
-    generar_pdfs()
 
 
 def sitemap():

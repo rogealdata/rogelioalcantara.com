@@ -19,7 +19,7 @@ Después de editar, regenera las páginas:
 python3 tools/build.py
 ```
 
-Sólo necesita Python 3 (sin instalar nada). Si encuentra Google Chrome, además regenera los PDF del CV (`assets/cv/rogelio-alcantara-cv-*.pdf`) con los mismos datos, así que el CV descargable siempre coincide con el sitio. Escribe los `.html` de los tres idiomas, el `sitemap.xml` y las etiquetas `hreflang`/Open Graph. Los `.html` generados se versionan; no los edites a mano porque el siguiente build los sobrescribe.
+Sólo necesita Python 3 (sin instalar nada). Escribe los `.html` de los tres idiomas, el `sitemap.xml` y las etiquetas `hreflang`/Open Graph. Los `.html` generados se versionan; no los edites a mano porque el siguiente build los sobrescribe.
 
 ### Añadir una obra
 
@@ -72,10 +72,10 @@ es/…, fr/…                                                     → mismos ar
 escritos/cartografia-chiapas.html, cv.html                     → redirecciones (rutas antiguas)
 assets/style.css      → estilos (modo claro/oscuro incluido)
 assets/script.js      → lámpara, correo protegido, filtro de Escritos
-assets/fonts/         → EB Garamond (licencia OFL)
+assets/fonts/         → EB Garamond y Hanken Grotesk (licencia OFL)
 assets/img/           → imágenes ya limpias de metadatos
 assets/pdf/           → PDF de textos (p. ej. extracto del mémoire)
-assets/cv/            → CV en PDF (se regenera con build.py)
+assets/cv/            → CV descargable (CV_Rogelio_Alcantara.pdf, el mismo en los tres idiomas)
 data/, tools/         → contenido y generador
 ```
 
@@ -94,3 +94,7 @@ La dirección no aparece en el HTML: va invertida en `data-e` y `assets/script.j
 ## Publicación
 
 GitHub Pages, rama `main`, carpeta raíz. El dominio está en `CNAME`.
+
+## El CV descargable
+
+El botón «descargar cv» de la página de currículum baja `assets/cv/CV_Rogelio_Alcantara.pdf`, el mismo archivo en los tres idiomas. Para actualizarlo, reemplaza ese archivo por el nuevo (con el mismo nombre) y sube el cambio. La ruta está en `RUTA_CV`, dentro de `tools/build.py`.
