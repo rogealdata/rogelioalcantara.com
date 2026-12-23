@@ -396,9 +396,6 @@ def pagina_inicio(idioma):
   <ul class="subs" aria-label="{e(s['newsletters'])}">
     {tarjetas_substack(idioma)}
   </ul>
-  <figure class="frame">
-    {retrato(rel + "assets/img/inicio", s['foto_alt'], "(max-width: 900px) 92vw, 520px")}
-  </figure>
 </section>"""
     return pagina(idioma, "inicio", s["titulo_meta"], s["descripcion"], cuerpo, con_pie=False)
 
