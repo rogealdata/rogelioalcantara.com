@@ -152,15 +152,14 @@ main{ max-width: var(--wide); margin-inline: auto; }
 
 /* ============ portada ============ */
 .sheet{
-  display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  grid-template-areas: "say fig" "subs fig"; grid-template-rows: 1fr auto;
-  column-gap: 72px; row-gap: 72px; padding-block: 64px 56px;
+  display: grid; grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "say" "subs"; grid-template-rows: 1fr auto;
+  row-gap: 96px; padding-block: 64px 56px;
 }
 .say{
   grid-area: say; align-self: end; font-size: clamp(2.875rem, 6.4vw, 5.75rem);
   line-height: 1.04; font-weight: 400; letter-spacing: -.02em; text-wrap: balance;
 }
-.sheet .frame{ grid-area: fig; }
 .subs{
   grid-area: subs; list-style: none; margin: 0; padding: 0;
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 28px;
@@ -312,10 +311,9 @@ footer.site{
 
 @media (max-width: 900px){
   .sheet{
-    grid-template-columns: 1fr; grid-template-areas: "say" "fig" "subs"; grid-template-rows: auto;
+    grid-template-areas: "say" "subs"; grid-template-rows: auto;
     row-gap: 32px; padding-block: 20px 48px;
   }
-  .sheet .frame{ max-width: 420px; }
   .subs{ grid-template-columns: 1fr; }
   .subs a{ padding: 14px 0 16px; }
   .subs li:last-child a{ border-bottom: 1px solid var(--ink); }
